@@ -1,6 +1,6 @@
 # sudomoon
 
-Source for [sudomoon.com](https://sudomoon.com), built with Astro. Needs Node 22.23.4+.
+Source for [sudomoon.com](https://sudomoon.com), built with Astro. Needs Node 22.23.4+ (Cloudflare Pages reads `.nvmrc`).
 
 ```sh
 npm install
