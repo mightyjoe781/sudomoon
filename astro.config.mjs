@@ -1,11 +1,8 @@
 import { defineConfig } from "astro/config";
-import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 
 import sitemap from "@astrojs/sitemap";
 import rehypeExternalLinks from "rehype-external-links";
-import rehypePresetMinify from "rehype-preset-minify";
-import react from "@astrojs/react";
 
 const rehypeExternalLinksConfig = [
   rehypeExternalLinks,
@@ -18,13 +15,6 @@ export default defineConfig({
   trailingSlash: "never",
   // output: 'server', should add an adapter for this option
   integrations: [
-    mdx({
-      processor: unified({
-        smartypants: true,
-        rehypePlugins: [rehypeExternalLinksConfig, rehypePresetMinify],
-      }),
-    }),
-    react(),
     sitemap({
       filter: (page) => !page.includes("--delist"),
     }),

@@ -280,7 +280,7 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags ?? []))].sort();
 						data-date={post.data.pubDate.valueOf()}
 						data-tags={JSON.stringify(post.data.tags ?? [])}
 					>
-						<a href={`/blog/${post.id}/`} class="post-card">
+						<a href={`/blog/${post.id}`} class="post-card">
 							{post.data.heroImage
 								? <img class="post-thumb" src={post.data.heroImage} alt="" width="120" height="80" />
 								: <div class="post-thumb-placeholder"></div>
