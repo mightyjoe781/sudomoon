@@ -1,6 +1,6 @@
 ---
 title: 'Running Luanti/Minetest Servers: Notes from the Trenches'
-description: 'How I run Minetest/Luanti game servers — building from source, configuring for multiple worlds, migrating to PostgreSQL, and keeping things running without babysitting.'
+description: 'How I run Minetest/Luanti game servers - building from source, configuring for multiple worlds, migrating to PostgreSQL, and keeping things running without babysitting.'
 pubDate: 'Jun 01 2023'
 heroImage: '/logos/luanti-background.webp'
 tags: ['minetest', 'luanti', 'self-hosting', 'linux', 'gaming']
@@ -10,12 +10,12 @@ I've been running Minetest (now rebranded as [Luanti](https://www.luanti.org/)) 
 
 ## Choosing what to run
 
-Minetest is a voxel game *engine*, not a game — it needs a game on top. Your options:
+Minetest is a voxel game *engine*, not a game - it needs a game on top. Your options:
 
-- **Minetest Game** — the reference game, most mods target it
-- **MultiCraft** — Maksym's fork with a polished interface, supports both 0.4 and 5.x clients, most public servers run this
-- **MineClone 2** — close Minecraft recreation, very stable
-- **Final Minetest** — Robert Kiraly's improved fork, used as an education tool
+- **Minetest Game** - the reference game, most mods target it
+- **MultiCraft** - Maksym's fork with a polished interface, supports both 0.4 and 5.x clients, most public servers run this
+- **MineClone 2** - close Minecraft recreation, very stable
+- **Final Minetest** - Robert Kiraly's improved fork, used as an education tool
 
 I run MultiCraft for the wider client compatibility.
 
@@ -39,7 +39,7 @@ cmake . -DRUN_IN_PLACE=1 -DBUILD_SERVER=1 -DBUILD_CLIENT=0 \
 make -j$(nproc)
 ```
 
-Irrlicht is *not* needed for a server-only build — skip it.
+Irrlicht is *not* needed for a server-only build - skip it.
 
 ## File layout for multiple worlds
 
@@ -83,7 +83,7 @@ server_announce = true
 port = 30029
 ```
 
-Mod storage goes in `worlds/prismo/worldmods/` rather than the global `mods/` directory — this lets the same engine binary host multiple worlds with different modsets without `enable_modname = true` clutter.
+Mod storage goes in `worlds/prismo/worldmods/` rather than the global `mods/` directory - this lets the same engine binary host multiple worlds with different modsets without `enable_modname = true` clutter.
 
 ## Migrating to PostgreSQL
 
@@ -124,7 +124,7 @@ For trimming unused generated chunks from the map: [mapcleaner](https://github.c
 
 ## Minimum hardware
 
-For a lightly modded server with ~10 concurrent users: **2 GB RAM, 50 GB storage** is fine. The CPU is rarely the bottleneck — Lua mod execution and map generation are the hot paths, and both are single-threaded.
+For a lightly modded server with ~10 concurrent users: **2 GB RAM, 50 GB storage** is fine. The CPU is rarely the bottleneck - Lua mod execution and map generation are the hot paths, and both are single-threaded.
 
 More at [notes.sudomoon.com/mt/](https://notes.sudomoon.com/mt/).
 

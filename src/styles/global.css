@@ -202,14 +202,6 @@ a[href^="http"]:not([href*="sudomoon.com"])::after {
 	margin-left: 0.2em;
 }
 
-/* Email and special links */
-a[href^="mailto:"] {
-	color: var(--accent-blue);
-}
-
-a[href^="mailto:"]:hover {
-	background: var(--accent-blue);
-}
 ::selection {
 	background: rgba(103, 65, 217, 0.2);
 	color: var(--text-primary);

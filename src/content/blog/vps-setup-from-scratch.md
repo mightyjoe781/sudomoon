@@ -1,6 +1,6 @@
 ---
 title: 'Setting Up a VPS from Scratch: What I Actually Do'
-description: 'A walkthrough of how I set up a fresh Linux VPS — from locale and SSH hardening to nginx, Docker, fail2ban, and automated backups with rclone.'
+description: 'A walkthrough of how I set up a fresh Linux VPS - from locale and SSH hardening to nginx, Docker, fail2ban, and automated backups with rclone.'
 pubDate: 'Jan 15 2024'
 heroImage: '/logos/server-banner.jpg'
 tags: ['linux', 'self-hosting', 'nginx', 'devops']
@@ -41,20 +41,20 @@ apt install fail2ban
 cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
 ```
 
-I keep `maxretry = 3` and `bantime = 600`. The defaults are sensible — the main thing is to actually set it up and not leave the box naked. An alternative I've been meaning to try is [endlessh](https://github.com/skeeto/endlessh), which tarpits SSH scanners instead of banning them.
+I keep `maxretry = 3` and `bantime = 600`. The defaults are sensible - the main thing is to actually set it up and not leave the box naked. An alternative I've been meaning to try is [endlessh](https://github.com/skeeto/endlessh), which tarpits SSH scanners instead of banning them.
 
 ## nginx
 
-I use nginx for everything — static sites, reverse proxies, internal services. A few non-obvious things I do:
+I use nginx for everything - static sites, reverse proxies, internal services. A few non-obvious things I do:
 
 - **Dummy self-signed cert on the default server**: prevents IP scanning tools from getting a valid response on `443` before your real domains are configured. The default server block returns 444 (drops the connection) on both 80 and 443.
 - **dhparam.pem at 2048 bits**: generates once, stays. Use 4096 only if you have a beefy box.
 
-SSL cert automation uses [lego](https://github.com/go-acme/lego) — a Let's Encrypt client written in Go. Simpler than certbot for my use case.
+SSL cert automation uses [lego](https://github.com/go-acme/lego) - a Let's Encrypt client written in Go. Simpler than certbot for my use case.
 
 ## Docker and service management
 
-For containerised services I use [Dockge](https://github.com/louislam/dockge) instead of Portainer — it's lighter and compose-first. PostgreSQL, pgAdmin, JupyterHub all run in containers. PostgreSQL is explicitly not exposed outside localhost; pgAdmin only goes through nginx with auth.
+For containerised services I use [Dockge](https://github.com/louislam/dockge) instead of Portainer - it's lighter and compose-first. PostgreSQL, pgAdmin, JupyterHub all run in containers. PostgreSQL is explicitly not exposed outside localhost; pgAdmin only goes through nginx with auth.
 
 I have a path setup in `/etc/profile.d/smkbin.sh` that adds `/opt/smkbin` and `/opt/minetest/mtbin` to PATH. Custom scripts and binaries live there, making them available system-wide without polluting `/usr/local/bin`.
 

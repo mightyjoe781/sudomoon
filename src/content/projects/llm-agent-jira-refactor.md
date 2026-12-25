@@ -11,7 +11,7 @@ date: "2025-01-01"
 
 ## Overview
 
-Built an autonomous LLM agent at JP Morgan Chase that closes the loop between a Jira ticket and a working code fix. The agent reads ticket requirements, locates the relevant code, proposes and applies fixes, commits them, and triggers CI builds — iterating until tests pass or an escalation threshold is hit.
+Built an autonomous LLM agent at JP Morgan Chase that closes the loop between a Jira ticket and a working code fix. The agent reads ticket requirements, locates the relevant code, proposes and applies fixes, commits them, and triggers CI builds - iterating until tests pass or an escalation threshold is hit.
 
 ## How It Works
 
@@ -19,7 +19,7 @@ Built an autonomous LLM agent at JP Morgan Chase that closes the loop between a 
 The agent is triggered with a Jira ticket ID. It fetches the ticket title, description, acceptance criteria, and any linked tickets or comments via the Jira REST API. It builds a structured understanding of what needs to change and why.
 
 **Step 2 - Code Retrieval**
-Using the RAG pipeline and Bitbucket API, the agent fetches the files most relevant to the ticket — guided by the ticket description and any explicit file/module references in the ticket comments.
+Using the RAG pipeline and Bitbucket API, the agent fetches the files most relevant to the ticket - guided by the ticket description and any explicit file/module references in the ticket comments.
 
 **Step 3 - Fix Generation**
 The agent sends the retrieved code and ticket requirements to an LLM with a structured prompt that asks for a minimal, targeted code change. It receives a diff or patched file back.
@@ -34,8 +34,8 @@ Once the build completes, the agent reads the build output (test failures, lint 
 
 - **Context window management**: Large codebases required careful chunking and prioritization of what to include in each LLM call
 - **Non-determinism**: Fixed the loop with structured output schemas and explicit retry budgets to prevent infinite loops
-- **Security**: Operated entirely within internal systems; no external LLM calls — used an internally hosted model endpoint
+- **Security**: Operated entirely within internal systems; no external LLM calls - used an internally hosted model endpoint
 
 ## Outcome
 
-Reduced manual remediation effort for a class of well-defined refactoring tickets, and serve as a template for infrastructure patch automation (Terraform security patches / farm breaks).
+Reduced manual remediation effort for a class of well-defined refactoring tickets, and serves as a template for infrastructure patch automation (Terraform security patches / farm breaks).

@@ -20,7 +20,7 @@ const categoryLabels: Record<string, string> = {
 <article class="project-card">
   <div class="project-card-category">{categoryLabels[category] ?? category}</div>
   <h3 class="project-card-title">
-    <a href={`/projects/${project.slug}`}>{title}</a>
+    <a href={`/projects/${project.id}`}>{title}</a>
   </h3>
   <p class="project-card-description">{description}</p>
   <div class="project-card-tech">

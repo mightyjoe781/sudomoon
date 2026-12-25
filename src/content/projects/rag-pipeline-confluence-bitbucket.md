@@ -16,7 +16,7 @@ Built an end-to-end Retrieval-Augmented Generation (RAG) pipeline at JP Morgan C
 ## Pipeline Architecture
 
 **Ingestion**
-- Pulled documents from Confluence via the REST API — pages, spaces, and attachments — with incremental sync to handle updates
+- Pulled documents from Confluence via the REST API - pages, spaces, and attachments - with incremental sync to handle updates
 - Pulled code and markdown from Bitbucket repositories, parsing files by extension and extracting meaningful chunks (functions, classes, docstrings, READMEs)
 
 **Chunking & Embedding**
